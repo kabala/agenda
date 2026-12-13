@@ -3,7 +3,7 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 
 import { LoadingController, ToastController } from '@ionic/angular';
-import { timeout, catchError, EMPTY, from, switchMap, finalize } from 'rxjs';
+import { timeout, catchError, EMPTY, from, of, switchMap, finalize } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
 export class AccesoServicio {
@@ -21,7 +21,7 @@ export class AccesoServicio {
     const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
     const peticion = this.http.post(this.server, JSON.stringify(body), { headers });
 
-    return (cargando ? from(this.mostrarCargando()) : from([]))
+    return (cargando ? from(this.mostrarCargando()) : of(null))
       .pipe(
         switchMap(() => peticion),
         timeout(8000),

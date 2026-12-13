@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
+import { ModalController, NavController } from '@ionic/angular';
 import { AccesoServicio } from '../servicios/acceso';
-import { NavController } from '@ionic/angular';
+import { CuentaPage } from '../cuenta/cuenta.page';
 
 @Component({
   selector: 'app-home',
@@ -14,7 +15,8 @@ export class HomePage {
 
   constructor(
     public servicio: AccesoServicio,
-    public navCtrl: NavController
+    public navCtrl: NavController,
+    public modalCtrl: ModalController
   ) {}
 
   loggin() {
@@ -31,5 +33,18 @@ export class HomePage {
         this.servicio.mostrarMensaje(res.mensaje);
       }
     });
+  }
+
+  async abrirCrearCuenta() {
+    const modal = await this.modalCtrl.create({
+      component: CuentaPage,
+    });
+    await modal.present();
+
+    const { data, role } = await modal.onWillDismiss();
+    if (role === 'creado' && data?.cedula) {
+      this.txtusuario = data.cedula;
+      this.txtclave = '';
+    }
   }
 }

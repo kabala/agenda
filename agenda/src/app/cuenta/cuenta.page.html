@@ -1,13 +1,52 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
-    <ion-title>cuenta</ion-title>
+    <ion-title>Crear Cuenta</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="cerrar()">Cerrar</ion-button>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">cuenta</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding">
+  <ion-input
+    label="Cedula"
+    label-placement="floating"
+    [(ngModel)]="txtcedula"
+    (ionBlur)="vcedula()"
+  ></ion-input>
+  <ion-input
+    label="Nombre"
+    label-placement="floating"
+    [(ngModel)]="txtnombre"
+  ></ion-input>
+  <ion-input
+    label="Apellido"
+    label-placement="floating"
+    [(ngModel)]="txtapellido"
+  ></ion-input>
+  <ion-input
+    label="Correo"
+    label-placement="floating"
+    [(ngModel)]="txtcorreo"
+    type="email"
+  ></ion-input>
+  <ion-input
+    label="Clave"
+    label-placement="floating"
+    [(ngModel)]="txtclave"
+    type="password"
+  ></ion-input>
+  <ion-input
+    label="Confirmar Clave"
+    label-placement="floating"
+    [(ngModel)]="txtcclave"
+    type="password"
+  ></ion-input>
+
+  <ion-button expand="block" color="success" class="ion-margin-top" (click)="guardar()">
+    Guardar
+  </ion-button>
+  <ion-button expand="block" fill="clear" color="medium" (click)="cerrar()">
+    Cancelar
+  </ion-button>
 </ion-content>

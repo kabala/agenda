@@ -10,5 +10,5 @@
   <ion-input label="Usuario" label-placement="floating" [(ngModel)]="txtusuario"></ion-input>
   <ion-input label="Clave" label-placement="floating" [(ngModel)]="txtclave" type="password"></ion-input>
   <ion-button expand="block" color="success" (click)="loggin()">Iniciar Sesion</ion-button>
-  <ion-button fill="clear" routerLink="/cuenta">Crear Cuenta</ion-button>
+  <ion-button fill="clear" (click)="abrirCrearCuenta()">Crear Cuenta</ion-button>
 </ion-content>
