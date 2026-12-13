@@ -1,0 +1,10 @@
+/www
+/node_modules
+/.angular
+/dist
+/coverage
+/android
+/ios
+npm-debug.log*
+.DS_Store
+Thumbs.db
