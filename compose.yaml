@@ -1,0 +1,33 @@
+services:
+  db:
+    image: docker.io/library/mariadb:10.11
+    container_name: agenda-db
+    ports:
+      - "3306:3306"
+    environment:
+      MARIADB_ALLOW_EMPTY_ROOT_PASSWORD: "yes"
+    volumes:
+      - ./database:/docker-entrypoint-initdb.d:ro,Z
+    healthcheck:
+      test: ["CMD", "mariadb-admin", "ping", "-h", "127.0.0.1"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
+  php:
+    build:
+      context: ./ws26
+      dockerfile: Containerfile
+    container_name: agenda-php
+    ports:
+      - "80:80"
+    environment:
+      DB_HOST: db
+      DB_NAME: db_agenda
+      DB_USER: root
+      DB_PASS: ""
+    volumes:
+      - ./ws26:/var/www/html/ws26:Z
+    depends_on:
+      db:
+        condition: service_healthy

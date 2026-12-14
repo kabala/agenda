@@ -6,7 +6,7 @@ Aplicación móvil de agenda desarrollada con **Ionic Angular (NgModules)**, **`
 - `agenda/`: Aplicación Ionic + Angular (`AccesoServicio`, login en `/home`, modal de registro en `CuentaPage` y módulos de navegación).
 - `ws26/`: Web service PHP con conexión MySQL (`config/`, `Modelo/`, `persona.php`, `Containerfile`).
 - `database/db_agenda.sql`: Script de base de datos `db_agenda`.
-- `podman-up.ps1` / `podman-down.ps1`: Scripts para levantar PHP + Apache y MariaDB con Podman.
+- `compose.yaml`: Orquestación de PHP + Apache y MariaDB con Podman / Docker Compose.
 
 ## Funcionalidades
 - **Servicio centralizado (`AccesoServicio`)**: Peticiones HTTP POST con `HttpClient`, control de espera y errores con RxJS (`switchMap`, `timeout`, `catchError`, `finalize`), `LoadingController` y `ToastController`.
@@ -16,13 +16,13 @@ Aplicación móvil de agenda desarrollada con **Ionic Angular (NgModules)**, **`
 
 ## Ejecución
 
-### Backend PHP + MySQL con Podman
-```powershell
-.\podman-up.ps1
+### Backend PHP + MySQL con Podman Compose
+```bash
+podman compose up -d
 ```
-Esto inicia MariaDB con `database/db_agenda.sql` cargado automáticamente y expone `http://localhost/ws26/persona.php`. Para detenerlos:
-```powershell
-.\podman-down.ps1
+Levanta MariaDB con `database/db_agenda.sql` cargado automáticamente y expone `http://localhost/ws26/persona.php`. Para detenerlos:
+```bash
+podman compose down
 ```
 
 ### Alternativa con XAMPP
