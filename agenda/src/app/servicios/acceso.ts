@@ -21,7 +21,7 @@ export class AccesoServicio {
     const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
     const peticion = this.http.post(this.server, JSON.stringify(body), { headers });
 
-    return (cargando ? from(this.mostrarCargando()) : of(null))
+    return (cargando ? from(this.mostrarCargando()) : of(undefined as void))
       .pipe(
         switchMap(() => peticion),
         timeout(8000),

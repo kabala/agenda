@@ -1,7 +1,7 @@
-Chrome >=61
-ChromeAndroid >=61
-Firefox >=63
+Chrome >=100
+ChromeAndroid >=100
+Firefox >=100
 Firefox ESR
-Edge >=79
-Safari >=13
-iOS >=13
+Edge >=100
+Safari >=15
+iOS >=15
